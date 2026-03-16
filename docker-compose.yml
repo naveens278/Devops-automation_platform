@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: ${FLASK_ENV:-development}
+      FLASK_DEBUG: ${FLASK_DEBUG:-True}
+      PORT: 5000
+    volumes:
+      - ./backend:/app
+    command: python app.py
+    networks:
+      - devops-network
+
+  frontend:
+    image: python:3.9-slim
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/app
+    command: python -m http.server 8080
+    networks:
+      - devops-network
+    depends_on:
+      - backend
+
+networks:
+  devops-network:
+    driver: bridge

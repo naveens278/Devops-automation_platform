@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise-grade DevOps Automation Platform for CI/CD, deployment management, and system monitoring">
+    <meta name="theme-color" content="#0f172a">
+    <title>DevOps Automation Platform v2.0</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2322c55e' width='100' height='100'/><text x='50' y='70' font-size='60' fill='white' text-anchor='middle' font-weight='bold'>D</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">⚙️</span>
+                <span class="logo-text">DevOps Platform</span>
+            </div>
+            <div class="navbar-center">
+                <span class="platform-version">v2.0.0 - Enterprise Edition</span>
+            </div>
+            <div class="navbar-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Checking...</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header/Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Enterprise DevOps Automation</h1>
+            <p>Intelligent CI/CD Pipeline Management & Deployment Orchestration</p>
+            <div class="hero-badges">
+                <span class="badge">✨ Advanced</span>
+                <span class="badge">🚀 Production-Ready</span>
+                <span class="badge">🔒 Enterprise-Grade</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Summary Cards -->
+        <section class="summary-section">
+            <h2>System Overview</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🔨</div>
+                    <div class="card-content">
+                        <div class="card-title">Total Builds</div>
+                        <div class="card-value" id="totalBuilds">0</div>
+                        <div class="card-detail">All-time</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <div class="card-content">
+                        <div class="card-title">Success Rate</div>
+                        <div class="card-value" id="successRate">0%</div>
+                        <div class="card-detail">Last 30 days</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-content">
+                        <div class="card-title">Services Running</div>
+                        <div class="card-value" id="servicesRunning">0</div>
+                        <div class="card-detail">Active</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <div class="card-content">
+                        <div class="card-title">Uptime</div>
+                        <div class="card-value" id="uptime">0%</div>
+                        <div class="card-detail">Current</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Dashboard -->
+        <section class="metrics-section">
+            <h2>System Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-label">CPU Usage</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="cpuBar" style="width: 45%"></div>
+                    </div>
+                    <div class="metric-value" id="cpuValue">45%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Memory Usage</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="memBar" style="width: 62%"></div>
+                    </div>
+                    <div class="metric-value" id="memValue">62%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Network In</div>
+                    <div class="metric-value" id="networkIn">1024 Mbps</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Network Out</div>
+                    <div class="metric-value" id="networkOut">2048 Mbps</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <h2>Pipeline Control</h2>
+            <div class="control-buttons">
+                <button class="btn btn-primary" id="runBtn" onclick="runPipeline()">▶️ Run Pipeline</button>
+                <button class="btn btn-secondary" id="statusBtn" onclick="getStatus()">📊 Get Status</button>
+                <button class="btn btn-secondary" id="refreshBtn" onclick="refreshDashboard()">🔄 Refresh</button>
+                <button class="btn btn-secondary" onclick="viewMetrics()">📈 Analytics</button>
+            </div>
+        </section>
+
+        <!-- Pipeline Visualization -->
+        <section class="pipeline-section">
+            <h2>Pipeline Stages</h2>
+            <div class="pipeline-stages">
+                <div class="stage" id="stage-clone">
+                    <div class="stage-icon">📥</div>
+                    <div class="stage-name">Clone</div>
+                    <div class="stage-status">Ready</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage" id="stage-build">
+                    <div class="stage-icon">🔨</div>
+                    <div class="stage-name">Build</div>
+                    <div class="stage-status">Ready</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage" id="stage-test">
+                    <div class="stage-icon">🧪</div>
+                    <div class="stage-name">Test</div>
+                    <div class="stage-status">Ready</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage" id="stage-deploy">
+                    <div class="stage-icon">🚀</div>
+                    <div class="stage-name">Deploy</div>
+                    <div class="stage-status">Ready</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Build Info -->
+        <section class="active-build-section">
+            <h2>Active Build Information</h2>
+            <div class="build-info" id="buildInfo">
+                <p>No active build</p>
+            </div>
+        </section>
+
+        <!-- Build History Table -->
+        <section class="history-section">
+            <h2>Build History</h2>
+            <div class="table-wrapper">
+                <table class="builds-table">
+                    <thead>
+                        <tr>
+                            <th>Build #</th>
+                            <th>Status</th>
+                            <th>Branch</th>
+                            <th>Commit</th>
+                            <th>Duration</th>
+                            <th>Timestamp</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="7" class="no-data">Loading build history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Status -->
+        <section class="services-section">
+            <h2>Services Status</h2>
+            <div class="services-list" id="servicesList">
+                <p>Loading services...</p>
+            </div>
+        </section>
+
+        <!-- Deployments -->
+        <section class="deployments-section">
+            <h2>Recent Deployments</h2>
+            <div class="deployments-list" id="deploymentsList">
+                <p>Loading deployments...</p>
+            </div>
+        </section>
+
+        <!-- Real-time Logs -->
+        <section class="logs-section">
+            <h2>Pipeline Logs</h2>
+            <div class="logs-header">
+                <span>Real-time Build Output</span>
+                <button class="btn-small" onclick="clearLogs()">Clear Logs</button>
+            </div>
+            <pre class="logs-container" id="pipelineLogs">Ready for next build...</pre>
+        </section>
+    </main>
+
+    <!-- Modal for Analytics -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Analytics & Insights</h2>
+            <div class="analytics-grid" id="analyticsGrid">
+                <p>Loading analytics...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>DevOps Automation Platform v2.0.0 | Enterprise Edition</p>
+            <p>Backend: <span id="backendStatus">Checking...</span> | Last Updated: <span id="lastUpdate">--:--:--</span></p>
+            <p><small>© 2026 DevOps Team | All rights reserved</small></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
